@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>김리라 — 캐릭터 디자인 포트폴리오</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700;900&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0A0B14;
+    --bg2: #12141F;
+    --bg3: #1C1E2E;
+    --cream: #F5F0E8;
+    --cream2: #C8C2B4;
+    --accent: #FF5F5F;
+    --accent2: #FFB347;
+    --accent3: #7B68EE;
+    --border: rgba(245,240,232,0.1);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--cream);
+    font-family: 'Noto Sans KR', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(10,11,20,0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 1.05rem; font-weight: 700;
+    letter-spacing: 0.06em; color: var(--cream);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--cream2); font-size: 0.85rem; letter-spacing: 0.06em;
+    text-decoration: none; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--cream); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 6rem 2rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -200px; left: 50%; transform: translateX(-50%);
+    width: 800px; height: 800px;
+    background: radial-gradient(circle, rgba(123,104,238,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-size: 0.75rem; letter-spacing: 0.25em; color: var(--accent);
+    margin-bottom: 1.5rem; text-transform: uppercase;
+  }
+  .hero-title {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: clamp(2.8rem, 7vw, 6rem);
+    font-weight: 900; line-height: 1.1;
+    color: var(--cream);
+    margin-bottom: 1rem;
+  }
+  .hero-title .line2 {
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(245,240,232,0.35);
+  }
+  .hero-sub {
+    font-size: 1.05rem; color: var(--cream2);
+    max-width: 520px; margin: 1.5rem auto 2.5rem;
+    line-height: 1.9;
+  }
+  .hero-name { font-weight: 700; color: var(--cream); }
+  .hero-cta {
+    display: inline-block;
+    padding: 0.85rem 2.5rem;
+    background: var(--accent);
+    color: #fff; font-size: 0.9rem; font-weight: 700; letter-spacing: 0.05em;
+    text-decoration: none; border-radius: 2px;
+    transition: transform 0.2s, background 0.2s;
+  }
+  .hero-cta:hover { background: #ff3d3d; transform: translateY(-2px); }
+
+  .scroll-hint {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+    color: var(--cream2); font-size: 0.72rem; letter-spacing: 0.15em;
+  }
+  .scroll-line {
+    width: 1px; height: 48px;
+    background: linear-gradient(to bottom, var(--cream2), transparent);
+    animation: scrollLine 2s ease-in-out infinite;
+  }
+  @keyframes scrollLine {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+  }
+
+  /* ── SECTION BASICS ── */
+  section { padding: 7rem 4rem; }
+  .section-label {
+    font-size: 0.7rem; letter-spacing: 0.25em; color: var(--accent2);
+    text-transform: uppercase; margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 700;
+    color: var(--cream); line-height: 1.25;
+    margin-bottom: 3.5rem;
+  }
+
+  /* ── CHARACTERS GRID ── */
+  #characters { background: var(--bg); }
+  .characters-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .char-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: transform 0.35s cubic-bezier(0.4,0,0.2,1), border-color 0.35s;
+    position: relative;
+  }
+  .char-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(245,240,232,0.28);
+  }
+
+  .char-img-area {
+    aspect-ratio: 1 / 1;
+    position: relative; overflow: hidden;
+    background: var(--bg3);
+  }
+  .char-img-area img {
+    width: 100%; height: 100%;
+    object-fit: contain;
+    transition: transform 0.5s ease;
+    display: block;
+  }
+  .char-card:hover .char-img-area img {
+    transform: scale(1.04);
+  }
+
+  .char-badge {
+    position: absolute; top: 1rem; right: 1rem;
+    background: var(--accent); color: #fff;
+    font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em;
+    padding: 0.25rem 0.7rem; border-radius: 2px; z-index: 2;
+  }
+
+  .char-info { padding: 1.5rem; }
+  .char-num {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.7rem; color: var(--accent2); letter-spacing: 0.15em;
+    margin-bottom: 0.3rem;
+  }
+  .char-name {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 1.3rem; font-weight: 700; color: var(--cream);
+    margin-bottom: 0.5rem;
+  }
+  .char-desc { font-size: 0.82rem; color: var(--cream2); line-height: 1.75; }
+  .char-tags {
+    display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem;
+  }
+  .char-tag {
+    font-size: 0.68rem; letter-spacing: 0.06em;
+    padding: 0.2rem 0.65rem;
+    border: 1px solid var(--border); color: var(--cream2);
+    border-radius: 2px;
+  }
+  .char-link {
+    display: inline-block; margin-top: 1rem;
+    font-size: 0.75rem; color: var(--accent2); letter-spacing: 0.06em;
+    text-decoration: none; border-bottom: 1px solid rgba(255,179,71,0.3);
+    transition: border-color 0.2s;
+  }
+  .char-link:hover { border-color: var(--accent2); }
+
+  /* ── ABOUT ── */
+  #about {
+    background: var(--bg2);
+    text-align: center;
+  }
+  .about-text {
+    max-width: 620px; margin: 0 auto;
+  }
+  .about-text p { color: var(--cream2); margin-bottom: 1rem; font-size: 0.95rem; line-height: 1.9; }
+  .about-divider {
+    width: 40px; height: 1px;
+    background: var(--border); margin: 2.5rem auto;
+  }
+  .about-stats {
+    display: flex; justify-content: center; gap: 4rem;
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 2.5rem; font-weight: 700; color: var(--cream);
+  }
+  .stat-num span { color: var(--accent); }
+  .stat-label { font-size: 0.78rem; color: var(--cream2); letter-spacing: 0.04em; margin-top: 0.3rem; }
+
+  /* ── AWARDS ── */
+  #awards { background: var(--bg); }
+  .awards-list { display: flex; flex-direction: column; }
+  .award-row {
+    display: grid; grid-template-columns: 80px 1fr 140px;
+    align-items: center; gap: 2rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.2s;
+  }
+  .award-row:first-child { border-top: 1px solid var(--border); }
+  .award-year {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.78rem; color: var(--cream2); letter-spacing: 0.1em;
+  }
+  .award-name { font-size: 0.95rem; color: var(--cream); font-weight: 400; }
+  .award-org { font-size: 0.78rem; color: var(--cream2); margin-top: 0.2rem; }
+  .award-prize {
+    text-align: right;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.8rem; color: var(--accent2); letter-spacing: 0.08em;
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: var(--bg2);
+    text-align: center;
+  }
+  #contact .section-title { margin-bottom: 1rem; }
+  .contact-sub {
+    color: var(--cream2); font-size: 0.92rem; margin-bottom: 3rem;
+    max-width: 440px; margin-left: auto; margin-right: auto;
+  }
+  .contact-links {
+    display: flex; gap: 0.85rem; justify-content: center; flex-wrap: wrap;
+  }
+  .contact-link {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    padding: 0.8rem 1.6rem;
+    border: 1px solid var(--border);
+    color: var(--cream); font-size: 0.82rem; letter-spacing: 0.06em;
+    text-decoration: none; border-radius: 2px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .contact-link:hover { border-color: rgba(245,240,232,0.35); background: rgba(245,240,232,0.04); }
+  .contact-link.primary {
+    background: var(--accent); border-color: var(--accent); color: #fff;
+  }
+  .contact-link.primary:hover { background: #ff3d3d; border-color: #ff3d3d; }
+  .contact-link.kakao {
+    background: #FEE500; border-color: #FEE500; color: #191919;
+  }
+  .contact-link.kakao:hover { background: #f0d800; border-color: #f0d800; }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 2rem 4rem;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 0.75rem; color: var(--cream2); letter-spacing: 0.06em;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.2rem; }
+    section { padding: 5rem 1.5rem; }
+    .characters-grid { grid-template-columns: 1fr; }
+    #about { grid-template-columns: 1fr; gap: 2.5rem; }
+    .award-row { grid-template-columns: 60px 1fr; }
+    .award-prize { display: none; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">김리라<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#characters">캐릭터</a></li>
+    <li><a href="#about">소개</a></li>
+    <li><a href="#awards">수상</a></li>
+    <li><a href="#contact">연락처</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <p class="hero-eyebrow">Award-winning Character Designer</p>
+  <h1 class="hero-title">
+    캐릭터로<br>
+    <span class="line2">세상을 잇다</span>
+  </h1>
+  <p class="hero-sub">
+    작은 존재 하나에도 따뜻한 이야기를 담습니다.<br>
+    공모전 수상 캐릭터 디자이너 <span class="hero-name">김리라</span>의 포트폴리오
+  </p>
+  <a class="hero-cta" href="#characters">캐릭터 보러 가기</a>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span>SCROLL</span>
+  </div>
+</section>
+
+<!-- CHARACTERS -->
+<section id="characters">
+  <p class="section-label">수상 캐릭터</p>
+  <h2 class="section-title">세 개의 세계,<br>세 개의 이야기</h2>
+
+  <div class="characters-grid">
+
+    <!-- 채미 -->
+    <article class="char-card">
+      <div class="char-img-area">
+        <img src="chaemi.png" alt="채미 캐릭터">
+        <div class="char-badge">우승</div>
+      </div>
+      <div class="char-info">
+        <p class="char-num">CHARACTER 01</p>
+        <h3 class="char-name">채미</h3>
+        <p class="char-desc">경상북도교육청 외동도서관의 공식 마스코트입니다. 책과 배움의 즐거움을 친근하고 귀엽게 표현하여 도서관을 찾는 어린이[...]</p>
+        <div class="char-tags">
+          <span class="char-tag">마스코트</span>
+          <span class="char-tag">2D 캐릭터</span>
+          <span class="char-tag">경북교육청</span>
+        </div>
+        <a class="char-link" href="https://www.loud.kr/gelato/portfolio/4101597" target="_blank">라우드소싱에서 보기 →</a>
+      </div>
+    </article>
+
+    <!-- 상생과 평화 -->
+    <article class="char-card">
+      <div class="char-img-area">
+        <img src="sangsaeng.png" alt="상생과 평화 캐릭터">
+        <div class="char-badge">우승</div>
+      </div>
+      <div class="char-info">
+        <p class="char-num">CHARACTER 02</p>
+        <h3 class="char-name">상생과 평화</h3>
+        <p class="char-desc">작은 손을 맞잡아 큰 평화를 만드는 우리. 상생과평화 공식 캐릭터 디자인 공모전 우승작으로, 굿즈 활용을 전제로 제작된 3D [...]</p>
+        <div class="char-tags">
+          <span class="char-tag">IP 캐릭터</span>
+          <span class="char-tag">3D 디자인</span>
+          <span class="char-tag">굿즈 활용</span>
+        </div>
+        <a class="char-link" href="https://www.loud.kr/gelato/portfolio/4107070" target="_blank">라우드소싱에서 보기 →</a>
+      </div>
+    </article>
+
+    <!-- 완지 -->
+    <article class="char-card">
+      <div class="char-img-area">
+        <img src="wanji.png" alt="완지 캐릭터">
+        <div class="char-badge">우승</div>
+      </div>
+      <div class="char-info">
+        <p class="char-num">CHARACTER 03</p>
+        <h3 class="char-name">완지</h3>
+        <p class="char-desc">완주문화산단도시 대표 캐릭터. 2026 완주 문화를 담은 브랜드 산단 캐릭터 공모전 우승작으로, 완주의 지역 정체성과 활기찬 [...]</p>
+        <div class="char-tags">
+          <span class="char-tag">지역 브랜드</span>
+          <span class="char-tag">2D 캐릭터</span>
+          <span class="char-tag">완주군</span>
+        </div>
+        <a class="char-link" href="https://www.loud.kr/gelato/portfolio/4137698" target="_blank">라우드소싱에서 보기 →</a>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-label" style="text-align:center">디자이너 소개</p>
+  <h2 class="section-title" style="text-align:center">캐릭터로<br>이야기합니다</h2>
+  <div class="about-text">
+    <p>안녕하세요, 캐릭터 디자이너 <strong style="color:var(--cream);font-weight:700">김리라</strong>입니다.<br>지역과 브랜드, 사람의 이야기를 캐릭터라는 언어로 [...]</p>
+    <p>작은 디테일 하나에도 의미를 담고, 보는 이가 캐릭터에서 따뜻함과 이야기를 느낄 수 있도록 디자인합니다.</p>
+    <p>현재 프리랜서로 활동 중이며 마스코트 개발, IP 캐릭터 디자인, 굿즈 제작 협업을 받고 있습니다.</p>
+    <div class="about-divider"></div>
+    <div class="about-stats">
+      <div class="stat-item">
+        <div class="stat-num">3<span>+</span></div>
+        <div class="stat-label">공모전 수상</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">6<span>+</span></div>
+        <div class="stat-label">년 디자인 작업 경력</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AWARDS -->
+<section id="awards">
+  <p class="section-label">수상 내역</p>
+  <h2 class="section-title">수상 이력</h2>
+  <div class="awards-list">
+    <div class="award-row">
+      <span class="award-year">2026</span>
+      <div>
+        <div class="award-name">경상북도교육청 외동도서관 캐릭터 콘테스트</div>
+        <div class="award-org">경상북도교육청</div>
+      </div>
+      <div class="award-prize">우승</div>
+    </div>
+    <div class="award-row">
+      <span class="award-year">2026</span>
+      <div>
+        <div class="award-name">상생과평화 공식 캐릭터 디자인 공모전 (굿즈 활용)</div>
+        <div class="award-org">상생과평화</div>
+      </div>
+      <div class="award-prize">우승</div>
+    </div>
+    <div class="award-row">
+      <span class="award-year">2026</span>
+      <div>
+        <div class="award-name">완주 문화를 담은 브랜드 산단 캐릭터 공모전</div>
+        <div class="award-org">완주군</div>
+      </div>
+      <div class="award-prize">우승</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label">연락하기</p>
+  <h2 class="section-title">함께 만들어요</h2>
+  <p class="contact-sub">마스코트 개발, IP 캐릭터 디자인, 굿즈 제작 등 어떤 협업이든 문의해 주세요.</p>
+  <div class="contact-links">
+    <a class="contact-link kakao" href="https://open.kakao.com/o/szzSvVfi" target="_blank">💬 카카오톡 상담</a>
+    <a class="contact-link primary" href="mailto:ri0121ra@naver.com">✉ 이메일 보내기</a>
+    <a class="contact-link" href="https://www.instagram.com/designersora/" target="_blank">📷 Instagram</a>
+    <a class="contact-link" href="https://www.loud.kr/m/ri0121ra" target="_blank">🎨 라우드소싱</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2026 김리라 All rights reserved.</span>
+  <span>Character Design Portfolio</span>
+</footer>
+
+</body>
+</html>
